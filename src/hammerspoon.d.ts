@@ -40,12 +40,30 @@ declare namespace hs {
     function secondsSinceEpoch(this: void): number
     function waitUntil(this: void, predicate: (this: void) => boolean, action: (this: void) => void, checkInterval?: number): void
     function doAfter(this: void, seconds: number, fn: (this: void) => void): Timer
+    function doEvery(this: void, seconds: number, fn: (this: void) => void): Timer
 
     interface Timer {
       stop: (this: Timer) => Timer
       start: (this: Timer) => Timer
       running: (this: Timer) => boolean
     }
+  }
+
+  namespace task {
+    export interface Task {
+      start: (this: Task) => boolean
+      terminate: (this: Task) => Task
+      isRunning: (this: Task) => boolean
+    }
+
+    /** @noSelf */
+    function _new(
+      this: void,
+      launchPath: string,
+      callbackFn?: (this: void, exitCode: number, stdOut: string, stdErr: string) => void,
+      arguments?: string[],
+    ): Task | undefined
+    export { _new as new }
   }
 
   namespace window {
@@ -103,7 +121,14 @@ declare namespace hs {
       isOutputDevice: (this: AudioDevice) => boolean
       transportType: (this: AudioDevice) => string
       setDefaultOutputDevice: (this: AudioDevice) => boolean
+      volume: (this: AudioDevice) => number | undefined
+      outputVolume: (this: AudioDevice) => number | undefined
       setVolume: (this: AudioDevice, volume: number) => boolean
+      setOutputVolume: (this: AudioDevice, volume: number) => boolean
+      muted: (this: AudioDevice) => boolean | undefined
+      outputMuted: (this: AudioDevice) => boolean | undefined
+      setMuted: (this: AudioDevice, state: boolean) => boolean
+      setOutputMuted: (this: AudioDevice, state: boolean) => boolean
     }
 
     function allDevices(this: void): AudioDevice[]

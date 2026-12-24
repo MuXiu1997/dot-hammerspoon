@@ -107,6 +107,8 @@ declare namespace hs {
       hide: (this: Application) => boolean
       title: (this: Application) => string
       name: (this: Application) => string
+      findMenuItem: (this: Application, menuItem: string | string[], isRegex?: boolean) => { enabled: boolean, ticked: boolean } | undefined
+      selectMenuItem: (this: Application, menuItem: string | string[], isRegex?: boolean) => boolean | undefined
     }
     function get(this: void, hint: string): Application | undefined
     function frontmostApplication(this: void): Application | undefined

@@ -283,5 +283,5 @@ function showAudioChooser(): void {
 }
 
 export function apply(prefix: PrefixController): void {
-  prefix.bind('a', showAudioChooser)
+  prefix.bind('a', 'Audio', showAudioChooser)
 }

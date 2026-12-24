@@ -95,6 +95,6 @@ function showEdgeTabChooser() {
 }
 
 export function apply(prefix: PrefixController): void {
-  prefix.bind('e', showEdgeWindowChooser)
-  prefix.bind('t', showEdgeTabChooser)
+  prefix.bind('e', 'Edge Window', showEdgeWindowChooser)
+  prefix.bind('t', 'Edge Tab', showEdgeTabChooser)
 }

@@ -450,5 +450,5 @@ function showCodexChooser(): void {
 }
 
 export function apply(prefix: PrefixController): void {
-  prefix.bind('c', showCodexChooser)
+  prefix.bind('c', 'Codex', showCodexChooser)
 }

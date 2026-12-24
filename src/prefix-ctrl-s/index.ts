@@ -10,7 +10,7 @@ export const log = hs.logger.new(moduleName, 'info')
 
 export function apply(): void {
   log.i(`Initializing [${moduleName}] module...`)
-  audio.apply(prefixController)
   codex.apply(prefixController)
   edge.apply(prefixController)
+  audio.apply(prefixController)
 }

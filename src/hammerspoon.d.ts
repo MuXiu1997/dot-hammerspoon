@@ -78,14 +78,14 @@ declare namespace hs {
     function _new(this: void, completionFn: (this: void, result: Choice | undefined) => void): Chooser
     export { _new as new }
 
-    interface Choice {
+    export interface Choice {
       text: string
       subText?: string
       image?: any
       [key: string]: any
     }
 
-    interface Chooser {
+    export interface Chooser {
       show: (this: Chooser) => Chooser
       hide: (this: Chooser) => Chooser
       choices: (this: Chooser, choices: Choice[] | ((this: void) => Choice[])) => Chooser
@@ -234,5 +234,36 @@ declare namespace hs {
       start: () => void
       stop: () => void
     }
+  }
+
+  namespace sqlite3 {
+    const OPEN_READONLY: number
+    const ROW: number
+    const DONE: number
+    const OK: number
+
+    interface Statement {
+      bind_values: (this: Statement, ...values: Array<string | number | undefined>) => number
+      step: (this: Statement) => number
+      get_named_values: (this: Statement) => Record<string, any>
+      finalize: (this: Statement) => number
+    }
+
+    interface Database {
+      busy_timeout: (this: Database, ms: number) => number
+      prepare: (this: Database, sql: string) => Statement | undefined
+      close: (this: Database) => number
+      errmsg: (this: Database) => string
+    }
+
+    function open(this: void, filename: string, flags?: number): LuaMultiReturn<[Database | undefined, number?, string?]>
+  }
+
+  namespace json {
+    function decode(this: void, jsonString: string): any
+  }
+
+  namespace urlevent {
+    function openURL(this: void, url: string): boolean
   }
 }
